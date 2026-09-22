@@ -1,161 +1,125 @@
 import { resume } from "@/data/resume";
 import type { Achievement } from "@/data/resume.types";
-import { Counter, Reveal } from "@/components/motion";
-import { Section, Tag } from "@/components/ui/SectionTitle";
+import { Counter } from "@/components/motion";
+import { Section } from "@/components/ui/SectionTitle";
 import { formatDuration, formatPeriod } from "@/lib/format";
 
 function Metrics({ items }: { items: NonNullable<Achievement["metrics"]> }) {
   return (
-    <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-5">
+    <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
       {items.map((m) => (
-        <div key={m.label}>
-          <dd className="text-2xl font-semibold tracking-tight">
-            <Counter value={m.value} prefix={m.prefix} unit={m.unit} />
-          </dd>
-          <dt className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
+        <div key={m.label} className="flex flex-col">
+          <dt className="order-2 mt-1 text-sm text-muted">
             {m.label}
+            {m.note && <span className="block">{m.note}</span>}
           </dt>
-          {m.note && (
-            <p className="mt-0.5 font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
-              {m.note}
-            </p>
-          )}
+          <dd className="order-1 text-4xl font-semibold tracking-tight">
+            <Counter value={m.value} prefix={m.prefix} />
+            {m.unit && <span className="ml-0.5 text-lg">{m.unit}</span>}
+          </dd>
         </div>
       ))}
     </dl>
   );
 }
 
-function LabelledList({ label, items, strong }: { label: string; items: string[]; strong?: boolean }) {
+function Bullets({ items, className }: { items: string[]; className: string }) {
   return (
-    <>
-      <p className="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
-        {label}
-      </p>
-      <ul className="space-y-3">
-        {items.map((text, i) => (
-          <li
-            key={i}
-            className={
-              strong
-                ? "leading-loose text-zinc-800 before:mr-2 before:text-zinc-300 before:content-['—'] dark:text-zinc-200 dark:before:text-zinc-700"
-                : "leading-loose text-zinc-600 before:mr-2 before:text-zinc-300 before:content-['—'] dark:text-zinc-400 dark:before:text-zinc-700"
-            }
-          >
-            {text}
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className={`list-disc space-y-2 pl-5 marker:text-muted ${className}`}>
+      {items.map((text, i) => (
+        <li key={i}>{text}</li>
+      ))}
+    </ul>
   );
 }
 
 /**
- * 성과 하나. 대표작(`featured`)만 펼친 채로 시작하고 나머지는 접힌다.
+ * 성과 한 건. 섹션 격자를 이어받아(subgrid) 왼쪽 칸에 기간 · 기여도를 둔다.
+ *
+ * 제목과 수치는 늘 보이고, 상황 · 행동 · 결과만 `<details>`로 접는다.
+ * 대표작(`featured`)은 펼친 채로 시작하고 제목도 한 단계 크다.
  *
  * `<details>`를 쓰는 이유: 자바스크립트 없이 동작하고, 키보드로 열고 닫히며,
  * 접힌 내용도 DOM에 있어서 브라우저 검색(Ctrl+F)과 크롤러가 찾는다.
- * 이것 하나 때문에 섹션을 클라이언트 컴포넌트로 바꿀 이유가 없다.
- *
- * 접혔을 때도 기간 · 기여도 · 제목 · 수치는 남는다. 훑어보는 사람이
- * 펼치지 않고도 무엇을 했는지 알 수 있어야 하기 때문이다.
+ * 제목을 `<summary>` 밖에 두는 이유: summary는 버튼이라 안에 든 제목이
+ * 스크린리더의 제목 목록에서 빠진다.
  */
-function AchievementBlock({ item }: { item: Achievement }) {
+function AchievementRow({ item }: { item: Achievement }) {
   return (
-    <Reveal>
-      <details
-        open={item.featured}
-        className="group border-t border-zinc-200 dark:border-zinc-800"
-      >
-        <summary className="cursor-pointer list-none py-12 [&::-webkit-details-marker]:hidden">
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
-            {item.period && <span>{formatPeriod(item.period)}</span>}
-            {item.contribution && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{item.contribution}</span>
-              </>
-            )}
-            {item.featured && (
-              <span className="rounded-sm bg-zinc-900 px-1.5 py-0.5 text-[10px] text-white dark:bg-zinc-100 dark:text-zinc-900">
-                대표
-              </span>
-            )}
-          </span>
+    <article className="border-t border-rule pt-12 md:col-span-2 md:grid md:grid-cols-subgrid">
+      <p className="text-sm leading-relaxed text-muted">
+        {item.period && (
+          <span className="block text-ink">{formatPeriod(item.period)}</span>
+        )}
+        {item.contribution}
+      </p>
 
-          <h3 className="mt-3 text-xl font-semibold leading-snug tracking-tight">
-            {item.title}
-          </h3>
+      <div className="mt-4 md:mt-0">
+        <h4
+          className={`font-display font-semibold leading-snug text-balance ${
+            item.featured ? "text-2xl sm:text-[1.75rem]" : "text-xl"
+          }`}
+        >
+          {item.title}
+        </h4>
 
-          {item.metrics && <Metrics items={item.metrics} />}
+        {item.metrics && <Metrics items={item.metrics} />}
 
-          <span className="mt-6 flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 transition-colors group-hover:text-foreground dark:text-zinc-600">
-            <span className="group-open:hidden">상황 · 행동 · 결과 보기</span>
+        <details open={item.featured} className="group mt-8">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">상황, 행동, 결과 보기</span>
             <span className="hidden group-open:inline">접기</span>
             <span aria-hidden className="transition-transform group-open:rotate-45">
               +
             </span>
-          </span>
-        </summary>
+          </summary>
 
-        <div className="pb-12">
-          <div className="grid gap-6 sm:grid-cols-[5rem_1fr]">
-            <p className="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
-              상황
-            </p>
-            <p className="leading-loose text-zinc-600 dark:text-zinc-400">
-              {item.situation}
-            </p>
+          <dl className="mt-8 grid max-w-[44rem] items-baseline gap-x-8 gap-y-6 sm:grid-cols-[4rem_minmax(0,1fr)]">
+            <dt className="text-sm font-semibold">상황</dt>
+            <dd className="text-body text-muted">{item.situation}</dd>
 
-            <LabelledList label="행동" items={item.actions} />
-            <LabelledList label="결과" items={item.results} strong />
-          </div>
+            <dt className="text-sm font-semibold">행동</dt>
+            <dd>
+              <Bullets items={item.actions} className="text-body text-muted" />
+            </dd>
 
-          {item.stack && (
-            <div className="mt-8 flex flex-wrap gap-1.5">
-              {item.stack.map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
-            </div>
-          )}
-        </div>
-      </details>
-    </Reveal>
+            <dt className="text-sm font-semibold">결과</dt>
+            <dd>
+              <Bullets items={item.results} className="text-body" />
+            </dd>
+
+            {item.stack && (
+              <>
+                <dt className="text-sm font-semibold">기술</dt>
+                <dd className="text-sm leading-relaxed text-muted">
+                  {item.stack.join(", ")}
+                </dd>
+              </>
+            )}
+          </dl>
+        </details>
+      </div>
+    </article>
   );
 }
 
 export function Career() {
   return (
     <Section id="career">
-      {resume.experiences.map((exp) => (
-        <div key={exp.id}>
-          <Reveal>
-            <header className="mb-4">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h3 className="text-2xl font-semibold tracking-tight">
-                  {exp.company}
-                </h3>
-                <span className="text-sm text-zinc-500 dark:text-zinc-500">
-                  {exp.role}
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-xs text-zinc-400 dark:text-zinc-600">
-                {formatPeriod(exp.period)} · {formatDuration(exp.period)}
-                {exp.companyNote && ` · ${exp.companyNote}`}
-              </p>
-              {exp.summary && (
-                <p className="mt-4 max-w-2xl leading-loose text-zinc-600 dark:text-zinc-400">
-                  {exp.summary}
-                </p>
-              )}
-            </header>
-          </Reveal>
-
-          {exp.achievements.map((a) => (
-            <AchievementBlock key={a.id} item={a} />
-          ))}
-        </div>
-      ))}
+      {resume.experiences.map((exp) => [
+        <header key={exp.id} className="pb-6 md:col-start-2">
+          <h3 className="font-display text-4xl font-bold">{exp.company}</h3>
+          <p className="mt-4 text-body">
+            {exp.role}, {formatPeriod(exp.period)}
+            <span className="text-muted"> ({formatDuration(exp.period)})</span>
+          </p>
+          {exp.companyNote && <p className="text-body text-muted">{exp.companyNote}</p>}
+          {exp.summary && (
+            <p className="mt-6 max-w-[40rem] text-body text-muted">{exp.summary}</p>
+          )}
+        </header>,
+        ...exp.achievements.map((a) => <AchievementRow key={a.id} item={a} />),
+      ])}
     </Section>
   );
 }

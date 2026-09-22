@@ -54,13 +54,13 @@ export function Nav({ name }: { name: string }) {
       // 숨어 있을 때 링크가 키보드 포커스를 가져가지 않게 한다.
       inert={!shown}
     >
-      <ScrollProgress className="h-0.5 origin-left bg-foreground" />
-      <nav className="border-b border-zinc-200/60 bg-background/85 backdrop-blur dark:border-zinc-800/60">
-        <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-6">
-          <a href="#top" className="text-sm font-semibold tracking-tight">
+      <ScrollProgress className="h-0.5 origin-left bg-accent" />
+      <nav className="border-b border-rule bg-paper/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+          <a href="#top" className="font-display text-lg font-bold">
             {name}
           </a>
-          <ul className="flex items-center gap-5">
+          <ul className="flex items-center gap-6 text-sm">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a
@@ -68,8 +68,8 @@ export function Nav({ name }: { name: string }) {
                   aria-current={active === s.id ? "true" : undefined}
                   className={
                     active === s.id
-                      ? "text-sm text-foreground"
-                      : "text-sm text-zinc-400 transition-colors hover:text-foreground dark:text-zinc-500"
+                      ? "text-ink underline decoration-accent decoration-2 underline-offset-[6px]"
+                      : "text-muted transition-colors hover:text-ink"
                   }
                 >
                   {s.label}

@@ -4,7 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Career } from "@/components/sections/Career";
 import { Skills } from "@/components/sections/Skills";
-import { Contact } from "@/components/sections/Contact";
+import { BackCover, Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
@@ -17,6 +17,7 @@ export default function Home() {
         <Skills />
         <Contact />
       </main>
+      <BackCover />
     </>
   );
 }

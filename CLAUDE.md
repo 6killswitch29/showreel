@@ -60,9 +60,9 @@ src/
 │   └── resume.ts           ★ 이력 내용만 — 단일 데이터 소스
 ├── components/
 │   ├── layout/             Nav, sections.ts
-│   ├── motion/             Reveal · Stagger · Counter · ScrollProgress · ScrollCue · config
-│   ├── sections/           Hero · About · Career · Skills · Contact
-│   └── ui/                 Section(제목 포함) · Tag · ContactLinks
+│   ├── motion/             Reveal · Counter · ScrollProgress · config
+│   ├── sections/           Hero(앞표지) · About · Career · Skills · Contact(+ BackCover)
+│   └── ui/                 Section(제목 포함) · ContactLinks
 └── lib/                    format.ts · lenis.tsx · motion-provider.tsx
 ```
 
@@ -71,8 +71,9 @@ src/
 ### 알아둘 것
 
 - **`src/components/layout/sections.ts`가 섹션의 단일 출처다.** 네비게이션 항목과 각 섹션의
-  번호·제목이 모두 여기서 나온다. `<Section id="career">`만 쓰면 `02 경력`이 자동으로 붙는다.
-  섹션을 추가·삭제·재정렬하려면 이 배열만 고친다.
+  제목이 모두 여기서 나온다. `<Section id="career">`만 쓰면 `경력` 제목이 자동으로 붙는다.
+  섹션을 추가·삭제·재정렬하려면 이 배열만 고친다. 섹션 번호(01, 02…)는 일부러 달지 않는다.
+- **`about.lead`는 About이 아니라 표지(Hero)에 나온다.** 첫 화면 하나로 누구/무엇/강점이 끝나게 하려고.
 - **`Experience.achievements`는 날짜순이 아니라 중요도순이다.** 날짜순으로 두면 2024년에 시작해
   지금도 운영 중인 주력 제품이 아래로 밀린다. `experiences`·`education`은 최신순.
 - **`formatDuration()`은 서버 컴포넌트 전용이다.** 진행 중인 기간을 `new Date()` 기준으로 계산해서,
@@ -81,10 +82,26 @@ src/
   읽는다. 애니메이션은 마운트 후에 덧입힌다.
 - 섹션 컴포넌트는 서버 컴포넌트다. `"use client"`는 `motion/`, `Nav`, `lib/`의 Provider에만 있다.
 
+## 디자인
+
+"앞표지 · 속지 · 뒤표지가 있는 문서". 토큰은 전부 `globals.css`에 있다.
+
+- 색: 종이(`paper`) · 먹(`ink`) · 흐린 먹(`muted`) · 선(`rule`) · 코발트(`accent`, `cover`).
+  코발트는 표지 바탕과 근거 · 링크 · 포커스처럼 짚어야 할 곳에만 쓴다. 다크 모드는 같은 토큰을
+  `prefers-color-scheme`으로 바꿔 끼우므로 컴포넌트에 `dark:`를 쓰지 않는다.
+- 서체: 이름 · 제목은 Hahmlet(`font-display`, 한글 세리프), 본문 · UI는 IBM Plex Sans KR(`font-sans`).
+  모노스페이스는 쓰지 않는다. Plex는 400 · 600 두 벌만 받으므로 다른 굵기를 쓰지 않는다.
+- 격자: `rail-grid` 유틸리티(왼쪽 11rem 칸 + 본문 칸). 왼쪽 칸에는 기간 · 역할 · 라벨 같은 메타,
+  오른쪽 칸에는 본문. 표지 · 섹션 · 꼬리말이 같은 격자를 쓴다. 경력 한 건처럼 왼쪽 칸까지 쓰는 행은
+  `md:col-span-2 md:grid md:grid-cols-subgrid`로 섹션 격자를 이어받는다(`SectionTitle.tsx` 주석 참고).
+- 한글 본문은 `text-body`(17px / 1.8). 본문 폭은 `max-w-[40rem]` 안팎.
+
 ## 애니메이션 규칙
 
-- 스크롤 진입은 `whileInView` + `viewport={{ once: true, margin: "-10%" }}`.
-  값은 `components/motion/config.ts`의 `VIEWPORT`에 있다. 여기 값만 바꾸면 사이트 전체가 바뀐다.
+- **스스로 움직이는 건 표지(Hero)의 로드 시퀀스 하나뿐이다.** 블록마다 스크롤 진입 페이드를 두지 않는다
+  — 흩어진 효과는 내용을 기다리게 만들고 템플릿처럼 읽힌다. 그 밖의 움직임은 사용자가 일으킨 것
+  (경력 펼치기)과 수치 `Counter`만.
+- 진입 판정은 `whileInView` + `components/motion/config.ts`의 `VIEWPORT`.
 - 지속시간·이징도 같은 파일(`DURATION`, `EASE = [0.22, 1, 0.36, 1]`). 컴포넌트에 숫자를 직접 쓰지 않는다.
 - 레이아웃 시프트 금지: `opacity`/`transform`만 애니메이션한다.
 - Lighthouse 성능 90+ 유지. 큰 이미지는 `next/image`.
@@ -102,7 +119,7 @@ transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그
 
 훅을 직접 써야 하는 경우는 `MotionConfig`가 닿지 않는 곳뿐이고, **렌더 출력이 아니라 effect나
 트랜지션에서만** 쓴다. 현재 세 군데다 — `Counter`(명령형 `animate()`), `lenis.tsx`(Lenis 자체를 끔),
-`ScrollCue`(무한 반복은 `MotionConfig`가 못 다룸 — `initial`은 고정하고 `animate`만 분기).
+`ScrollProgress`(스프링 보간을 뺌).
 
 ### 앵커 이동
 
@@ -125,7 +142,7 @@ transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그
 
 ## 할 일 / 결정 필요
 
-- [ ] 폰트: Geist 유지 vs Pretendard — 본문이 한글이라 지금은 시스템 폰트로 폴백된다(`globals.css`).
+- [x] 폰트: Hahmlet(제목) + IBM Plex Sans KR(본문). 위 "디자인" 참고.
 - [ ] 배포: Vercel(권장, 기본 SSR 유지) vs `output: "export"` 정적 호스팅.
 - [ ] OG 이미지 (`src/app/opengraph-image.tsx` + `ImageResponse`). 도메인 정해지면 `metadataBase`도 필요.
 - [ ] 경력 섹션이 길다 — `Achievement.featured` 3개만 펼치고 나머지는 접는 안.

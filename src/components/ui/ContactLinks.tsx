@@ -1,7 +1,8 @@
 import type { Link } from "@/data/resume.types";
 
+/** 색은 부모에게서 받는다. 코발트 표지 위에서는 흰색, 종이 위에서는 먹색이 된다. */
 const linkClass =
-  "underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-current dark:decoration-zinc-700";
+  "underline decoration-current/40 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-current";
 
 /** `https://github.com/foo/` → `github.com/foo` */
 function displayPath(href: string) {
@@ -34,7 +35,7 @@ function ExternalLink({ link, scope }: { link: Link; scope: string }) {
       <span
         id={hintId}
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-full z-20 mt-2 whitespace-nowrap rounded-md border border-zinc-200 bg-background px-3 py-2 text-[11px] leading-relaxed text-zinc-500 opacity-0 shadow-sm transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 dark:border-zinc-800 dark:text-zinc-400"
+        className="pointer-events-none absolute left-0 top-full z-20 mt-2 whitespace-nowrap rounded-sm bg-paper px-3 py-1.5 font-sans text-sm font-normal text-muted opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
       >
         {displayPath(link.href)}
       </span>
@@ -42,18 +43,23 @@ function ExternalLink({ link, scope }: { link: Link; scope: string }) {
   );
 }
 
-/** 이메일 + 외부 링크 한 줄. 히어로와 하단에서 같이 쓴다. */
+/**
+ * 이메일 + 외부 링크 한 줄. 표지와 꼬리말에서 같이 쓴다.
+ * 글자 크기 · 서체는 `className`으로 정한다 — 표지에서는 작게, 꼬리말에서는 크게.
+ */
 export function ContactLinks({
   email,
   links,
   scope,
+  className,
 }: {
   email: string;
   links: Link[];
   scope: string;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-sm">
+    <div className={`flex flex-wrap items-baseline gap-x-8 gap-y-3 ${className ?? ""}`}>
       <a href={`mailto:${email}`} className={linkClass}>
         {email}
       </a>
