@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { resume } from "@/data/resume";
 import { Reveal } from "@/components/motion";
-import { ContactLinks } from "@/components/ui/ContactLinks";
+import { ContactLinks, linkClass } from "@/components/ui/ContactLinks";
 import { DURATION } from "@/components/motion/config";
 
 /**
@@ -54,7 +55,11 @@ export function Hero() {
             links={profile.links}
             scope="hero"
             className="mt-10 font-semibold"
-          />
+          >
+            <Link href="/resume" prefetch={false} className={linkClass}>
+              인쇄용 이력서
+            </Link>
+          </ContactLinks>
         </Reveal>
       </div>
     </section>

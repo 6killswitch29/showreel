@@ -1,0 +1,27 @@
+/* 이력서 인쇄. 브라우저의 "PDF로 저장"이 곧 PDF 내보내기다. */
+@page {
+  size: A4;
+  margin: 16mm 17mm;
+}
+
+@media print {
+  /* 화면용 rem 크기를 한 번에 줄인다. 본문(text-sm)이 약 9.2pt가 된다. */
+  html {
+    font-size: 14px;
+  }
+
+  /* 화면용 flex 배치를 풀어야 쪽 나눔 규칙이 그대로 먹는다. 종이색 바탕은 찍지 않는다. */
+  body {
+    display: block;
+    background: #fff;
+  }
+
+  /* 제목만 쪽 끝에 남거나 한 항목이 두 쪽으로 갈리지 않게 한다. */
+  .resume :is(h2, h3, h4) {
+    break-after: avoid;
+  }
+
+  .resume :is(p, li, .keep) {
+    break-inside: avoid;
+  }
+}

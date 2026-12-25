@@ -14,7 +14,8 @@
   --cover: #2536c8;
 }
 
-@media (prefers-color-scheme: dark) {
+/* 화면에만. 어두운 모드에서 인쇄해도 종이에는 밝은 색으로 나온다. */
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --paper: #0e1221;
     --ink: #e4e7f0;
