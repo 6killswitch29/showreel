@@ -73,12 +73,21 @@ export const resume: Resume = {
           "서로 다른 모델로 교차 검증하고, 상충하는 지적은 직접 재현해 본 뒤에 고칠지를 정합니다. " +
           "판단의 근거는 모델의 확신이 아니라 재현된 결과여야 합니다.",
         evidence:
-          "Claude Code의 Hook과 Custom Sub-agent로 구현 → 리뷰 → 수정 과정을 묶고, Claude와 OpenAI Codex의 리뷰를 비교합니다. 보안 리뷰에서 나온 지적은 테스트로 재현한 뒤 수정했고, AI 기능 자체에도 최소 권한 · 인가 · Human Approval 같은 보안 원칙을 적용했습니다.",
+          "MCP 서버를 만들 때 보안 리뷰에서 나온 지적은 테스트로 재현한 뒤 수정했고, AI 기능 자체에도 최소 권한 · 인가 · Human Approval 같은 보안 원칙을 적용했습니다.",
         relatedAchievementId: "dlp-mcp-server",
       },
     ],
 
     sections: [
+      {
+        id: "ai-workflow",
+        title: "Claude Code와 Codex는 어떻게 쓰나요?",
+        body: [
+          "지금은 두 도구에 구현과 리뷰를 나눠 맡깁니다. Claude가 구현하고 Codex가 읽기 전용으로 검토하거나, Claude가 작업 지시서를 쓰고 Codex가 구현한 결과를 Claude가 확인합니다. 계획 승인과 병합은 사람이 결정하는 것을 원칙으로 합니다.",
+          "그동안 고친 것은 AI가 일하는 환경, 즉 하네스입니다. 리뷰가 끝난 뒤 코드가 바뀌면 PR 생성과 병합을 막는 Hook을 넣고, 반복하는 개발 절차를 스킬로 만들어 코드와 함께 버전 관리합니다. 두 도구가 같은 개발 규칙을 읽게도 했습니다.",
+          "아직 부족한 것은 효과 측정입니다. 도입 전과 비교할 기준이 없어 시간이 얼마나 줄었는지 숫자로 말할 수 없습니다. 작업 시간과 리뷰 뒤 수정 건수부터 같은 기준으로 기록하고, 지시문에 기대고 있는 절차는 자동 검사로 옮기려 합니다.",
+        ],
+      },
       {
         id: "in-a-team",
         title: "그럼 팀에서는 어떻게 일하나요?",
@@ -273,6 +282,26 @@ export const resume: Resume = {
             "Java 17 Servlet",
             "Ed25519",
           ],
+        },
+        {
+          id: "ai-dev-workflow",
+          title: "Claude Code와 Codex에 구현과 리뷰를 나눠 맡기고 검증을 자동화한 개발 절차 구축",
+          shortTitle: "AI끼리 교차 검토하는 개발 절차",
+          brief: "한 AI가 작성한 코드를 다른 AI가 검토하고, 검토 뒤에 바뀐 코드는 병합을 막습니다.",
+          contribution: "절차 설계 · Hook과 스킬 도입, 일부 개발 규칙은 팀과 공동 관리",
+          period: { start: "2026-11" },
+          situation:
+            "AI가 작성한 코드는 따로 검토할 필요가 있었고, 리뷰 뒤에 코드가 바뀌면 그 리뷰가 아직 유효한지 알기 어려웠다.",
+          actions: [
+            "Claude Code와 Codex의 역할을 나눠, 한쪽이 작성한 코드를 다른 쪽이 검토하게 했다.",
+            "리뷰한 커밋과 현재 커밋이 다르면 PR 생성과 병합을 막는 Hook을 도입하고, Hook을 검사하는 테스트도 추가했다.",
+            "개발 시작부터 리뷰, PR 작성, 병합까지 반복하는 절차를 스킬로 만들어 코드와 함께 버전 관리했다.",
+          ],
+          results: [
+            "리뷰 뒤에 바뀐 코드가 그대로 병합되는 것을 자동으로 막는 장치를 갖췄다.",
+            "AI 리뷰 결과와 작업 지시서를 기록으로 남겨, 무엇을 맡기고 어떻게 검토했는지 추적할 수 있게 했다.",
+          ],
+          stack: ["Claude Code", "OpenAI Codex", "Hooks", "Skills", "Sub-agents"],
         },
         {
           id: "approval-workflow",
