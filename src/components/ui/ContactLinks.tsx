@@ -46,9 +46,8 @@ function ExternalLink({ link, scope }: { link: Link; scope: string }) {
 }
 
 /**
- * 이메일 + 외부 링크 한 줄. 첫 화면과 꼬리말에서 같이 쓴다.
+ * 이메일 + 외부 링크 한 줄. 첫 화면에서 쓴다.
  * 사이트 안쪽 링크를 덧붙이려면 `children`으로 넘긴다.
- * 글자 크기는 `className`으로 정한다 — 첫 화면에서는 작게, 꼬리말에서는 크게.
  */
 export function ContactLinks({
   email,

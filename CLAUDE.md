@@ -60,7 +60,7 @@ src/
 ├── components/
 │   ├── layout/             Nav, sections.ts
 │   ├── motion/             ScrollProgress · config
-│   ├── sections/           Hero · Career · Skills · About · Contact(+ BackCover)
+│   ├── sections/           Hero · Career · Skills · About · Contact
 │   └── ui/                 Section(제목 포함) · ContactLinks
 └── lib/                    format.ts · lenis.tsx · motion-provider.tsx
 ```
