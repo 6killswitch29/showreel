@@ -2,6 +2,26 @@
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 /*
+ * Pretendard를 받기 전에 보이는 글꼴. Noto Sans KR은 한글이 Pretendard보다 6% 넓어(0.92em과 0.864em)
+ * 그대로 두면 줄 수가 달라지고, 글꼴이 바뀔 때 아래 내용이 밀린다. 그래서 폭을 맞춘다.
+ * Apple SD Gothic Neo는 폭이 이미 같다(0.865em).
+ */
+@font-face {
+  font-family: "Noto Sans KR Adjusted";
+  src: local("Noto Sans CJK KR"), local("Noto Sans CJK KR Regular"),
+    local("NotoSansCJKkr-Regular"), local("Noto Sans KR"), local("NotoSansKR-Regular");
+  font-weight: 400;
+  size-adjust: 94%;
+}
+@font-face {
+  font-family: "Noto Sans KR Adjusted";
+  src: local("Noto Sans CJK KR Bold"), local("NotoSansCJKkr-Bold"),
+    local("Noto Sans KR Bold"), local("NotoSansKR-Bold");
+  font-weight: 700;
+  size-adjust: 94%;
+}
+
+/*
  * 팔레트. 흰 종이에 먹, 그리고 파랑 하나. 파랑은 결과 · 구조도의 핵심 칸 · 포커스처럼
  * 짚어야 할 곳에만 쓴다. 장식으로 뿌리지 않는다.
  */
@@ -34,8 +54,8 @@
   --color-soft: var(--soft);
   --color-accent: var(--accent);
 
-  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic",
-    system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR Adjusted",
+    "Malgun Gothic", system-ui, sans-serif;
 
   /* 한글 본문. 라틴 기준 기본 행간(1.5)은 한글에 좁다. */
   --text-body: 1.0625rem;
