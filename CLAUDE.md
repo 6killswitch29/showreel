@@ -55,7 +55,9 @@ Fast Refresh가 motion의 `whileInView` 상태를 어중간하게 남겨서, 일
 
 ```
 src/
-├── app/                    layout.tsx(폰트·메타데이터·Provider), page.tsx(섹션 조립), globals.css
+├── app/                    layout.tsx(폰트·메타데이터·Provider), page.tsx(섹션 조립), globals.css,
+│   │                       opengraph-image.tsx(링크 미리보기 이미지)
+│   └── resume/             인쇄용 이력서 `/resume` (page.tsx · print.css · PrintButton)
 ├── data/
 │   ├── resume.types.ts     ★ 스키마만
 │   └── resume.ts           ★ 이력 내용만 — 단일 데이터 소스
@@ -81,7 +83,12 @@ src/
   클라이언트에서 부르면 달이 바뀔 때 하이드레이션이 어긋난다. 타입으로는 막히지 않는다.
 - **`Counter`는 SSR에서 최종값을 렌더링한다.** 자바스크립트 없이도 숫자가 보이고 크롤러도 실제 값을
   읽는다. 애니메이션은 마운트 후에 덧입힌다.
-- 섹션 컴포넌트는 서버 컴포넌트다. `"use client"`는 `motion/`, `Nav`, `lib/`의 Provider에만 있다.
+- **`/resume`도 `resume.ts`를 읽는다.** PDF는 브라우저 인쇄로 저장한다(라이브러리 없음). 내용을 고치면
+  인쇄 미리보기에서 쪽 나눔을 확인한다. 자기소개인 `principles` · `about.sections`는 싣지 않는다.
+- **`assets/Hahmlet-Bold.ttf`는 미리보기 이미지 전용이다.** `ImageResponse`가 woff2를 못 읽어서 따로 둔다.
+  배경색도 CSS 변수를 못 읽으니 `--cover`를 바꾸면 `opengraph-image.tsx`도 같이 고친다.
+- 섹션 컴포넌트는 서버 컴포넌트다. `"use client"`는 `motion/`, `Nav`, `lib/`의 Provider,
+  `/resume`의 `PrintButton`에만 있다.
 
 ## 디자인
 
@@ -145,9 +152,12 @@ transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그
 
 - [x] 폰트: Hahmlet(제목) + IBM Plex Sans KR(본문). 위 "디자인" 참고.
 - [ ] 배포: Vercel(권장, 기본 SSR 유지) vs `output: "export"` 정적 호스팅.
-- [ ] OG 이미지 (`src/app/opengraph-image.tsx` + `ImageResponse`). 도메인 정해지면 `metadataBase`도 필요.
-- [ ] 경력 섹션이 길다 — `Achievement.featured` 3개만 펼치고 나머지는 접는 안.
-- [ ] PDF 이력서 다운로드 (`/resume` 인쇄 스타일).
+- [x] OG 이미지 (`src/app/opengraph-image.tsx` + `ImageResponse`).
+- [ ] `metadataBase` — 공개 주소가 정해지면 `layout.tsx`에 넣는다. 그 전에는 빌드 경고가 뜨고
+      미리보기 이미지 주소가 `localhost`로 나간다.
+- [ ] devlog와 상호 링크 — 공개 주소가 정해진 뒤.
+- [x] 경력 접기 — `Achievement.featured` 3개만 펼친 채로 시작.
+- [x] PDF 이력서 (`/resume` 인쇄 스타일).
 - [ ] `resume.ts`에 남은 `TODO`: 블로그 URL, 리포트 서버 월 발행 건수, `Skill.level`.
 
 ## 하지 말 것

@@ -19,6 +19,7 @@ pnpm dev                  # http://localhost:3000
 pnpm build
 pnpm lint
 pnpm exec tsc --noEmit    # 타입 검사 (lint에 포함되지 않음)
+pnpm verify               # 린트 → 빌드 → 타입 검사를 한 번에
 ```
 
 테스트 프레임워크는 없다. 위 세 가지가 검증 수단이다.
