@@ -126,25 +126,25 @@ export const resume: Resume = {
           flow: [
             { label: "고객사", note: "Google Workspace" },
             { label: "관제 플랫폼", note: "활동, 권한, 메일", key: true },
-            { label: "보안 운영자", note: "관리자 콘솔" },
+            { label: "내부 엔지니어", note: "관제 콘솔" },
           ],
           highlights: [
             "**30개 이상** 고객 도메인을 관제하며 운영 중",
-            "기본 기능으로 운영을 시작해 **API 83개** 규모로 확장",
+            "내부 엔지니어의 의견을 받아 **권한 변경 같은 기능 추가**",
             "장애 복구 절차와 API 명세를 남겨 **이어받을 수 있는 시스템**으로 정리",
           ],
           contribution: "단독 구축 — 설계 · 백엔드 · 프론트엔드 · 인프라 · 운영",
           featured: true,
           period: { start: "2024-04" },
-          situation: "고객사의 Google Drive 활동, 공유 권한, 메일 사용량을 한곳에서 볼 수단이 없었다.",
+          situation: "내부 엔지니어가 고객사의 Google Drive 활동, 공유 권한, 메일 사용량을 한곳에서 볼 수단이 없었다.",
           actions: [
             "요구사항 정의와 데이터 모델링부터 REST API, React 관제 콘솔까지 설계하고 구현했다.",
+            "콘솔을 쓰는 내부 엔지니어의 의견을 받아 권한 변경 같은 기능을 추가했다.",
             "Cloud Build와 Docker로 검증 · 운영 환경의 배포 파이프라인을 만들고, 비밀값 관리를 Secret Manager로 모았다.",
             "SSL 개인키 관리를 Cloud KMS · GCS 기반으로 옮기고 의존성 공급망 정책을 적용했다.",
           ],
           results: [
-            "2024년 5월 기본 기능(CRUD)으로 운영을 시작해 REST API 83개 규모로 확장했다.",
-            "현재 고객 도메인 30개 이상을 관제하며 운영 중이다.",
+            "2024년 5월 기본 기능(CRUD)으로 운영을 시작해, 현재 REST API 83개 규모로 고객 도메인 30개 이상을 관제한다.",
             "장애 복구 절차, ERD, API 명세를 문서로 남겨 다른 개발자도 이어받을 수 있게 했다.",
           ],
           metrics: [
@@ -448,7 +448,7 @@ export const resume: Resume = {
     },
   ],
 
-  languages: [{ name: "영어", level: "일상 회화" }],
+  languages: [{ name: "영어", level: "문서 읽기, 업무 메일, 일상 회화" }],
 
   updatedAt: "2026-12",
 };
