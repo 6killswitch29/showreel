@@ -1,75 +1,49 @@
 import { resume } from "@/data/resume";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Section } from "@/components/ui/SectionTitle";
 
+/**
+ * 일하는 방식과 자주 받는 질문. 소개 문단(`about.lead`)은 표지(Hero)에 있다.
+ *
+ * 원칙 하나 = 제목 · 이유 · 근거. 근거에만 코발트 선을 둬서
+ * "표어가 아니라 실제로 한 일"이라는 점을 구분한다.
+ */
 export function About() {
-  const { about } = resume;
+  const { principles, sections } = resume.about;
 
   return (
     <Section id="about">
-      <Reveal>
-        <div className="max-w-2xl space-y-4">
-          {about.lead.map((paragraph, i) => (
-            <p
-              key={i}
-              className={
-                i === 0
-                  ? "text-lg leading-loose text-zinc-800 dark:text-zinc-200"
-                  : "leading-loose text-zinc-600 dark:text-zinc-400"
-              }
-            >
-              {paragraph}
-            </p>
+      {principles && (
+        <div className="max-w-[40rem] space-y-20 md:col-start-2">
+          {principles.map((p) => (
+            <article key={p.title}>
+              <h3 className="font-display text-2xl font-semibold sm:text-[1.75rem] leading-snug text-balance">
+                {p.title}
+              </h3>
+              <p className="mt-5 text-body text-muted">{p.body}</p>
+              {p.evidence && (
+                <p className="mt-6 border-l-2 border-accent pl-5 text-body">
+                  {p.evidence}
+                </p>
+              )}
+            </article>
           ))}
         </div>
-      </Reveal>
-
-      {about.principles && (
-        <>
-          <Reveal>
-            <h3 className="mt-20 font-mono text-xs tracking-widest text-zinc-400 dark:text-zinc-600">
-              일하는 방식
-            </h3>
-          </Reveal>
-
-          <Stagger className="mt-6 grid gap-px overflow-hidden rounded-lg bg-zinc-200 sm:grid-cols-2 dark:bg-zinc-800">
-            {about.principles.map((p) => (
-              <StaggerItem
-                key={p.title}
-                className="flex h-full flex-col bg-background p-6"
-              >
-                <h4 className="text-base font-semibold leading-snug">
-                  {p.title}
-                </h4>
-                <p className="mt-3 flex-1 text-sm leading-loose text-zinc-600 dark:text-zinc-400">
-                  {p.body}
-                </p>
-                {p.evidence && (
-                  <p className="mt-4 border-l-2 border-zinc-200 pl-3 text-[13px] leading-relaxed text-zinc-500 dark:border-zinc-700 dark:text-zinc-500">
-                    {p.evidence}
-                  </p>
-                )}
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </>
       )}
 
-      {about.sections.map((s) => (
-        <Reveal key={s.id}>
-          <div className="mt-16 max-w-2xl">
-            <h3 className="text-base font-semibold">{s.title}</h3>
+      <div className="mt-14 max-w-[40rem] space-y-16 border-t border-rule pt-20 md:col-start-2">
+        {sections.map((s) => (
+          <article key={s.id}>
+            <h3 className="font-display text-2xl font-semibold leading-snug text-balance">
+              {s.title}
+            </h3>
             {s.body.map((paragraph, i) => (
-              <p
-                key={i}
-                className="mt-4 leading-loose text-zinc-600 dark:text-zinc-400"
-              >
+              <p key={i} className="mt-4 text-body text-muted">
                 {paragraph}
               </p>
             ))}
-          </div>
-        </Reveal>
-      ))}
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }

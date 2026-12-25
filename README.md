@@ -19,6 +19,7 @@ pnpm dev                  # http://localhost:3000
 pnpm build
 pnpm lint
 pnpm exec tsc --noEmit    # 타입 검사 (lint에 포함되지 않음)
+pnpm verify               # 린트 → 빌드 → 타입 검사를 한 번에
 ```
 
 테스트 프레임워크는 없다. 위 세 가지가 검증 수단이다.
@@ -39,16 +40,17 @@ pnpm build && PORT=3001 pnpm start
 | `src/app/` | 라우트, 레이아웃, 전역 스타일 |
 | `src/components/sections/` | Hero / About / Career / Skills / Contact |
 | `src/components/layout/` | 상단 네비게이션, 섹션 목록(`sections.ts`) |
-| `src/components/motion/` | Reveal · Stagger · Counter · ScrollProgress · ScrollCue |
-| `src/components/ui/` | Section · Tag · ContactLinks |
+| `src/components/motion/` | Reveal · Counter · ScrollProgress |
+| `src/components/ui/` | Section · ContactLinks |
 | `src/lib/` | 기간 포맷터, Lenis · motion Provider |
 
 이력 내용은 `src/data/resume.ts` 한 곳에서만 수정한다. 컴포넌트는 데이터를 렌더링만 한다.
 
-섹션의 번호·제목·네비게이션 항목은 `src/components/layout/sections.ts`에서 모두 나온다.
+섹션의 제목·네비게이션 항목은 `src/components/layout/sections.ts`에서 모두 나온다.
 섹션을 추가하거나 순서를 바꾸려면 이 배열만 고친다.
 
-애니메이션 지속시간 · 이징 · 스크롤 진입 기준값은 `src/components/motion/config.ts`에 모여 있다.
+애니메이션 지속시간 · 이징 · 스크롤 진입 기준값은 `src/components/motion/config.ts`에,
+색 · 서체 · 격자 토큰은 `src/app/globals.css`에 모여 있다.
 
 구현 시 지켜야 할 제약(reduced-motion 처리, Lenis 앵커 오프셋 등)은 [`CLAUDE.md`](./CLAUDE.md) 참고.
 

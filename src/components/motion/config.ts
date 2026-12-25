@@ -17,6 +17,3 @@ export const DURATION = {
 
 /** 스크롤 진입 판정 기본값. 한 번만 재생하고, 화면에 10% 들어오기 전에는 기다린다. */
 export const VIEWPORT = { once: true, margin: "-10%" } as const;
-
-/** Stagger 항목 간 기본 간격(초). */
-export const STAGGER = 0.08;
