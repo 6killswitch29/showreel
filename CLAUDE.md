@@ -39,6 +39,7 @@ pnpm dev                  # http://localhost:3000
 pnpm build
 pnpm lint
 pnpm exec tsc --noEmit    # 타입 검사 (lint에 포함되지 않음)
+pnpm verify               # 린트 → 빌드 → 타입 검사를 한 번에. 커밋 전에 돌린다
 
 PORT=3001 pnpm start      # 빌드 후 프로덕션 확인
 ```
