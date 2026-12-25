@@ -67,8 +67,6 @@ export interface Metric {
   prefix?: string;
   /** 수치의 근거나 맥락 한 줄. 예: `"40분 → 10분"` */
   note?: string;
-  /** 첫 화면의 핵심 숫자로도 보여준다. 네 개까지. */
-  headline?: boolean;
 }
 
 /** 구조도의 상자 하나. 데이터가 흐르는 순서대로 세 개 안팎으로 둔다. */

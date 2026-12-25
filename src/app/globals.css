@@ -2,7 +2,7 @@
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 /*
- * 팔레트. 흰 종이에 먹, 그리고 파랑 하나. 파랑은 숫자 · 결과 · 구조도의 핵심 칸 · 포커스처럼
+ * 팔레트. 흰 종이에 먹, 그리고 파랑 하나. 파랑은 결과 · 구조도의 핵심 칸 · 포커스처럼
  * 짚어야 할 곳에만 쓴다. 장식으로 뿌리지 않는다.
  */
 :root {

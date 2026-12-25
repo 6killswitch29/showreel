@@ -162,9 +162,8 @@ export const resume: Resume = {
               value: 30,
               unit: "개 이상",
               note: "2024.05 첫 운영 투입 이후",
-              headline: true,
             },
-            { label: "설계·구현한 REST API", value: 83, unit: "개", headline: true },
+            { label: "설계·구현한 REST API", value: 83, unit: "개" },
           ],
           stack: [
             "Java 17",
@@ -214,7 +213,6 @@ export const resume: Resume = {
               value: 4,
               unit: "주",
               note: "전사 PoC 진행",
-              headline: true,
             },
             { label: "이미 검사한 내용의 응답", value: 20, unit: "ms", note: "다시 검사하지 않음" },
             {
@@ -270,7 +268,7 @@ export const resume: Resume = {
             "고정 토큰 인증을 없애고 OAuth 로그인으로 바꿨다.",
           ],
           metrics: [
-            { label: "MCP 서버 자동화 테스트", value: 165, unit: "개", headline: true },
+            { label: "MCP 서버 자동화 테스트", value: 165, unit: "개" },
           ],
           stack: [
             "TypeScript",
