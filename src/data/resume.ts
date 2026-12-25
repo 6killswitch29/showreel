@@ -32,7 +32,7 @@ export const resume: Resume = {
     // 이력서의 Profile 문단. 문체: 경력기술서는 "~했다", 소개는 "~습니다".
     lead: [
       "요구사항 정의부터 운영까지 제품을 끝까지 맡는 프로덕트 엔지니어입니다. 백엔드를 중심으로 프론트엔드와 인프라까지 다룹니다.",
-      "고객 도메인 30개 이상을 관제하는 보안 플랫폼을 설계부터 배포까지 혼자 만들어 2024년 5월부터 운영하고 있습니다. 최근에는 생성형 AI로 나가는 기밀 데이터를 막는 제품과, 외부 AI가 보안 데이터를 안전하게 조회하는 서버를 만들어 전사 PoC까지 진행했습니다.",
+      "고객 도메인 30개 이상을 관제하는 보안 플랫폼을 설계부터 배포까지 혼자 만들어 2024년 5월부터 운영하고 있습니다. 최근에는 생성형 AI로 나가는 기밀 데이터를 막는 제품을 만들어 전사 PoC를 진행했고, 외부 AI가 보안 데이터를 안전하게 조회하는 서버도 구현했습니다.",
       "권한은 좁게 주고, 고객사 데이터는 분리하고, 판정할 수 없으면 막는 구조를 먼저 설계합니다.",
     ],
 
@@ -200,14 +200,19 @@ export const resume: Resume = {
             "이미 검사한 내용은 다시 검사하지 않고 약 20ms 만에 응답한다.",
           ],
           metrics: [
-            { label: "제품 기능 구현", value: 4, unit: "주", note: "전사 PoC 진행" },
+            {
+              label: "AI 유출 방지 제품 구현",
+              value: 4,
+              unit: "주",
+              note: "전사 PoC 진행",
+              headline: true,
+            },
             { label: "이미 검사한 내용의 응답", value: 20, unit: "ms", note: "다시 검사하지 않음" },
             {
               label: "스트리밍 스캔 상한",
               value: 512,
               unit: "MB",
               note: "메모리 전체 적재 없이",
-              headline: true,
             },
           ],
           stack: [
@@ -235,7 +240,7 @@ export const resume: Resume = {
           ],
           highlights: [
             "다른 고객사 데이터에 **접근할 수 없음을 테스트로 확인**",
-            "**자동화 테스트 165개**와 보안 리뷰를 거쳐 **전사 PoC** 진행",
+            "**자동화 테스트 165개**와 보안 리뷰 수행",
             "고정 토큰 인증을 **OAuth 로그인으로 전환**",
           ],
           contribution: "설계 · 인증/인가 · MCP 서버",
@@ -252,7 +257,7 @@ export const resume: Resume = {
           ],
           results: [
             "다른 고객사 데이터에 접근할 수 없음을 테스트로 확인했다.",
-            "자동화 테스트 165개와 보안 리뷰를 거쳐 전사 PoC를 진행했다.",
+            "자동화 테스트 165개를 갖추고 보안 리뷰를 수행했다.",
             "고정 토큰 인증을 없애고 OAuth 로그인으로 바꿨다.",
           ],
           metrics: [
@@ -328,6 +333,7 @@ export const resume: Resume = {
           shortTitle: "보안 점검을 자연어로 통합한 AI Agent",
           brief: "회사 업무로 3주 동안 혼자 만들어 Agent Build Challenge에 제출했습니다.",
           contribution: "단독 구축 — 회사 업무, Agent Build Challenge 제출작",
+          period: { start: "2025-11", end: "2025-11" },
           situation: "관리자가 사용자, 메일, Drive 보안 상태를 보려면 서로 다른 API를 직접 조회해야 했다.",
           actions: [
             "사용자, 메일, Drive를 맡는 Agent 3개로 나누고, 각각 필요한 API 권한만 줬다.",
@@ -410,6 +416,7 @@ export const resume: Resume = {
       skills: [
         { name: "GCP" },
         { name: "Cloud Run" },
+        { name: "GCE" },
         { name: "Cloud Build" },
         { name: "Cloud KMS" },
         { name: "Secret Manager" },
