@@ -1,4 +1,4 @@
-import type { Period, YearMonth } from "@/data/resume.types";
+import type { Metric, Period, YearMonth } from "@/data/resume.types";
 
 /** `"2024-04"` → `"2024.04"` */
 export function formatYearMonth(ym: YearMonth): string {
@@ -48,4 +48,9 @@ export function formatDuration(period: Period, now = new Date()): string {
 /** 진행 중인지. `formatPeriod`의 "현재" 표기와 같은 판정을 쓴다. */
 export function isOngoing(period: Period): boolean {
   return period.end === undefined;
+}
+
+/** `"빌드 시간 -75% (40분 → 10분)"` */
+export function formatMetric({ label, prefix = "", value, unit = "", note }: Metric): string {
+  return `${label} ${prefix}${value}${unit}${note ? ` (${note})` : ""}`;
 }

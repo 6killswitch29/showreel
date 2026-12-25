@@ -47,15 +47,11 @@ PORT=3001 pnpm start      # 빌드 후 프로덕션 확인
 **테스트 프레임워크는 없다.** 검증 수단은 `tsc --noEmit` + `pnpm lint` + `pnpm build`,
 그리고 실제로 띄워서 보는 것이다.
 
-**스크롤 애니메이션은 반드시 프로덕션 빌드에서 확인한다.** `pnpm dev`에서 데이터/컴포넌트를 고치면
-Fast Refresh가 motion의 `whileInView` 상태를 어중간하게 남겨서, 일부 요소가 `opacity: 0`으로
-멈춘 것처럼 보인다. 실제 버그가 아니다. 의심되면 `pnpm build && PORT=3001 pnpm start`로 확인한다.
-
 ## 구조
 
 ```
 src/
-├── app/                    layout.tsx(폰트·메타데이터·Provider), page.tsx(섹션 조립), globals.css,
+├── app/                    layout.tsx(메타데이터·Provider), page.tsx(섹션 조립), globals.css,
 │   │                       opengraph-image.tsx(링크 미리보기 이미지)
 │   └── resume/             인쇄용 이력서 `/resume` (page.tsx · print.css · PrintButton)
 ├── data/
@@ -63,8 +59,8 @@ src/
 │   └── resume.ts           ★ 이력 내용만 — 단일 데이터 소스
 ├── components/
 │   ├── layout/             Nav, sections.ts
-│   ├── motion/             Reveal · Counter · ScrollProgress · config
-│   ├── sections/           Hero(앞표지) · About · Career · Skills · Contact(+ BackCover)
+│   ├── motion/             ScrollProgress · config
+│   ├── sections/           Hero · Career · Skills · About · Contact(+ BackCover)
 │   └── ui/                 Section(제목 포함) · ContactLinks
 └── lib/                    format.ts · lenis.tsx · motion-provider.tsx
 ```
@@ -74,60 +70,43 @@ src/
 ### 알아둘 것
 
 - **`src/components/layout/sections.ts`가 섹션의 단일 출처다.** 네비게이션 항목과 각 섹션의
-  제목이 모두 여기서 나온다. `<Section id="career">`만 쓰면 `경력` 제목이 자동으로 붙는다.
-  섹션을 추가·삭제·재정렬하려면 이 배열만 고친다. 섹션 번호(01, 02…)는 일부러 달지 않는다.
-- **`about.lead`는 About이 아니라 표지(Hero)에 나온다.** 첫 화면 하나로 누구/무엇/강점이 끝나게 하려고.
+  제목이 모두 여기서 나온다. `<Section id="skills">`만 쓰면 `기술` 제목이 자동으로 붙는다(경력은 회사 이름이
+  제목이다). 순서를 바꾸려면 이 배열과 `page.tsx`를 함께 고친다. 섹션 번호(01, 02…)는 일부러 달지 않는다.
+- **메인 화면과 인쇄용 이력서는 다른 필드를 읽는다.** 메인은 짧은 `about.intro` · `shortTitle` · `brief` ·
+  `flow` · `highlights`, `/resume`는 `about.lead` · `title`과 전체 내용. 한쪽을 고치면 다른 쪽도 맞춘다.
+- **첫 화면의 핵심 숫자는 `metrics`에 `headline: true`를 단 것이다.** 네 개까지.
 - **`Experience.achievements`는 날짜순이 아니라 중요도순이다.** 날짜순으로 두면 2024년에 시작해
   지금도 운영 중인 주력 제품이 아래로 밀린다. `experiences`·`education`은 최신순.
 - **`formatDuration()`은 서버 컴포넌트 전용이다.** 진행 중인 기간을 `new Date()` 기준으로 계산해서,
   클라이언트에서 부르면 달이 바뀔 때 하이드레이션이 어긋난다. 타입으로는 막히지 않는다.
-- **`Counter`는 SSR에서 최종값을 렌더링한다.** 자바스크립트 없이도 숫자가 보이고 크롤러도 실제 값을
-  읽는다. 애니메이션은 마운트 후에 덧입힌다.
 - **`/resume`도 `resume.ts`를 읽는다.** PDF는 브라우저 인쇄로 저장한다(라이브러리 없음). 내용을 고치면
   인쇄 미리보기에서 쪽 나눔을 확인한다. 자기소개인 `principles` · `about.sections`는 싣지 않는다.
-- **`assets/Hahmlet-Bold.ttf`는 미리보기 이미지 전용이다.** `ImageResponse`가 woff2를 못 읽어서 따로 둔다.
-  배경색도 CSS 변수를 못 읽으니 `--cover`를 바꾸면 `opengraph-image.tsx`도 같이 고친다.
+- **미리보기 이미지는 `pretendard` 패키지의 otf를 직접 읽는다.** `ImageResponse`가 woff2와 CSS 변수를
+  못 읽는다. `--ink` · `--accent`를 바꾸면 `opengraph-image.tsx`도 같이 고친다.
 - 섹션 컴포넌트는 서버 컴포넌트다. `"use client"`는 `motion/`, `Nav`, `lib/`의 Provider,
   `/resume`의 `PrintButton`에만 있다.
 
 ## 디자인
 
-"앞표지 · 속지 · 뒤표지가 있는 문서". 토큰은 전부 `globals.css`에 있다.
+"숫자와 결과가 먼저 보이는 문서". 흰 바탕에 먹, 그리고 파랑 하나. 토큰은 전부 `globals.css`에 있다.
 
-- 색: 종이(`paper`) · 먹(`ink`) · 흐린 먹(`muted`) · 선(`rule`) · 코발트(`accent`, `cover`).
-  코발트는 표지 바탕과 근거 · 링크 · 포커스처럼 짚어야 할 곳에만 쓴다. 다크 모드는 같은 토큰을
-  `prefers-color-scheme`으로 바꿔 끼우므로 컴포넌트에 `dark:`를 쓰지 않는다.
-- 서체: 이름 · 제목은 Hahmlet(`font-display`, 한글 세리프), 본문 · UI는 IBM Plex Sans KR(`font-sans`).
-  모노스페이스는 쓰지 않는다. Plex는 400 · 600 두 벌만 받으므로 다른 굵기를 쓰지 않는다.
-- 격자: `rail-grid` 유틸리티(왼쪽 11rem 칸 + 본문 칸). 왼쪽 칸에는 기간 · 역할 · 라벨 같은 메타,
-  오른쪽 칸에는 본문. 표지 · 섹션 · 꼬리말이 같은 격자를 쓴다. 경력 한 건처럼 왼쪽 칸까지 쓰는 행은
-  `md:col-span-2 md:grid md:grid-cols-subgrid`로 섹션 격자를 이어받는다(`SectionTitle.tsx` 주석 참고).
-- 한글 본문은 `text-body`(17px / 1.8). 본문 폭은 `max-w-[40rem]` 안팎.
+- 순서: 이름 → 핵심 숫자 네 개 → 경력 → 기술 → 일하는 방식 → 그 밖에. 경력을 앞에 두는 것이 핵심이다.
+- 색: `paper` · `ink` · `muted` · `rule` · `soft`(구조도 상자) · `accent`(파랑). 파랑은 숫자, 결과의
+  강조, 구조도의 핵심 칸, 포커스에만 쓴다. 다크 모드는 같은 토큰을 `prefers-color-scheme`으로 바꿔
+  끼우므로 컴포넌트에 `dark:`를 쓰지 않는다.
+- 서체: Pretendard 하나(`pretendard` 패키지의 동적 서브셋, devlog와 같다). 굵기와 크기로만 강약을 준다.
+- 대표작(`featured`)은 설명 · 구조도 · 결과 세 줄까지 보이고, 상황 · 행동 · 결과는 `<details>`로 접는다.
+- 한글 본문은 `text-body`(17px / 1.75). 본문 폭은 40rem 안팎.
 
 ## 애니메이션 규칙
 
-- **스스로 움직이는 건 표지(Hero)의 로드 시퀀스 하나뿐이다.** 블록마다 스크롤 진입 페이드를 두지 않는다
-  — 흩어진 효과는 내용을 기다리게 만들고 템플릿처럼 읽힌다. 그 밖의 움직임은 사용자가 일으킨 것
-  (경력 펼치기)과 수치 `Counter`만.
-- 진입 판정은 `whileInView` + `components/motion/config.ts`의 `VIEWPORT`.
-- 지속시간·이징도 같은 파일(`DURATION`, `EASE = [0.22, 1, 0.36, 1]`). 컴포넌트에 숫자를 직접 쓰지 않는다.
+- **내용은 스스로 움직이지 않는다.** 등장 효과나 숫자 세기를 두지 않는다. 채용 담당자가 첫 순간에
+  실제 숫자를 봐야 한다. 움직이는 것은 네비게이션과 스크롤 진행바뿐이다.
 - 레이아웃 시프트 금지: `opacity`/`transform`만 애니메이션한다.
 - Lighthouse 성능 90+ 유지. 큰 이미지는 `next/image`.
-
-### reduced-motion (실수하기 쉬움)
-
-**컴포넌트 렌더 출력에서 `useReducedMotion()`으로 분기하지 않는다.**
-이 훅은 서버에서 `null`, 클라이언트에서는 **첫 렌더부터** 실제 값을 준다
-(렌더 중 동기로 `matchMedia`를 읽고 이후 갱신하지 않는다). 그래서 그 값이 `initial`처럼
-인라인 스타일로 나가는 곳에 쓰이면, reduced-motion 사용자에게만 서버 HTML과 클라이언트가 어긋난다.
-실제로 이 실수로 30곳에서 하이드레이션이 깨진 적이 있다.
-
-대신 `src/lib/motion-provider.tsx`의 `<MotionConfig reducedMotion="user">`가 처리한다.
-transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그대로 애니메이션한다.
-
-훅을 직접 써야 하는 경우는 `MotionConfig`가 닿지 않는 곳뿐이고, **렌더 출력이 아니라 effect나
-트랜지션에서만** 쓴다. 현재 세 군데다 — `Counter`(명령형 `animate()`), `lenis.tsx`(Lenis 자체를 끔),
-`ScrollProgress`(스프링 보간을 뺌).
+- **렌더 출력에서 `useReducedMotion()`으로 분기하지 않는다.** 서버에서는 `null`, 클라이언트에서는 첫
+  렌더부터 실제 값을 줘서 하이드레이션이 깨진다. `MotionConfig reducedMotion="user"`가 처리하고,
+  닿지 않는 두 곳(`lenis.tsx`, `ScrollProgress`)만 훅을 직접 쓴다.
 
 ### 앵커 이동
 
@@ -150,13 +129,13 @@ transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그
 
 ## 할 일 / 결정 필요
 
-- [x] 폰트: Hahmlet(제목) + IBM Plex Sans KR(본문). 위 "디자인" 참고.
+- [x] 폰트: Pretendard. 위 "디자인" 참고.
 - [ ] 배포: Vercel(권장, 기본 SSR 유지) vs `output: "export"` 정적 호스팅.
 - [x] OG 이미지 (`src/app/opengraph-image.tsx` + `ImageResponse`).
 - [ ] `metadataBase` — 공개 주소가 정해지면 `layout.tsx`에 넣는다. 그 전에는 빌드 경고가 뜨고
       미리보기 이미지 주소가 `localhost`로 나간다.
 - [ ] devlog와 상호 링크 — 공개 주소가 정해진 뒤.
-- [x] 경력 접기 — `Achievement.featured` 3개만 펼친 채로 시작.
+- [x] 경력 접기 — 자세한 내용은 모두 접은 채로 시작.
 - [x] PDF 이력서 (`/resume` 인쇄 스타일).
 - [ ] `resume.ts`에 남은 `TODO`: 블로그 URL, 리포트 서버 월 발행 건수, `Skill.level`.
 

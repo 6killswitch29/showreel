@@ -27,6 +27,8 @@ export const resume: Resume = {
   },
 
   about: {
+    intro:
+      "Google Workspace 보안 도메인의 B2B SaaS를 설계·개발·운영해 왔습니다. 인증과 인가, 테넌트 격리처럼 장애와 보안 사고를 구조에서 예방하는 설계에 강점이 있습니다.",
     // 이력서의 Profile 문단. 문체: 경력기술서는 "~했다", 소개는 "~습니다".
     lead: [
       "Google Workspace 보안 도메인의 B2B SaaS를 설계·개발·운영해 온 백엔드 중심 풀스택 개발자입니다.",
@@ -130,6 +132,18 @@ export const resume: Resume = {
           id: "mssp-platform",
           title:
             "멀티테넌트 보안 관제 플랫폼을 초기 설계부터 구축해 30개 이상 고객 도메인 운영까지",
+          shortTitle: "고객사 보안을 한곳에서 관제하는 멀티테넌트 플랫폼",
+          brief: "요구사항 정의와 데이터 모델링부터 백엔드, 관리자 콘솔, 배포 환경까지 구축했습니다.",
+          flow: [
+            { label: "고객사", note: "Google Workspace" },
+            { label: "관제 플랫폼", note: "활동, 권한, 메일", key: true },
+            { label: "보안 운영자", note: "관리자 콘솔" },
+          ],
+          highlights: [
+            "**30개 이상** 고객 도메인을 관제하며 운영 중",
+            "운영 서버의 **장기 자격증명 노출 범위 축소**",
+            "한 사람에게 의존하던 **운영 지식을 문서로 이전**",
+          ],
           contribution:
             "제품 설계 · Backend · Frontend · Infrastructure · Production Operation",
           featured: true,
@@ -154,8 +168,9 @@ export const resume: Resume = {
               value: 30,
               unit: "개 이상",
               note: "2024.05 첫 운영 투입 이후",
+              headline: true,
             },
-            { label: "설계·구현한 REST API", value: 83, unit: "개" },
+            { label: "설계·구현한 REST API", value: 83, unit: "개", headline: true },
           ],
           stack: [
             "Java 17",
@@ -172,6 +187,18 @@ export const resume: Resume = {
           id: "ai-export-dlp",
           title:
             "생성형 AI로 나가는 파일과 프롬프트를 전송 순간에 통제해, 서버 판정을 통과한 것만 흘려보내는 제품을 PoC부터 제품 기능까지",
+          shortTitle: "생성형 AI로 나가는 파일과 프롬프트를 통제하는 제품",
+          brief: "전송을 잠시 멈추고, 서버 판정을 통과한 것만 내보냅니다.",
+          flow: [
+            { label: "전송 감지", note: "파일, 프롬프트" },
+            { label: "멈추고 판정", note: "허용, 경고, 차단", key: true },
+            { label: "통과한 것만", note: "AI 서비스로 전송" },
+          ],
+          highlights: [
+            "PoC에서 제품 기능 수준까지 **약 4주**",
+            "같은 콘텐츠는 다시 검사하지 않고 **약 20ms**에 통과",
+            "**최대 512MB** 파일을 메모리에 모두 올리지 않고 검사",
+          ],
           contribution: "제품 설계 · Backend · Chrome Extension · Admin Console",
           featured: true,
           period: { start: "2026-07", end: "2026-07" },
@@ -194,7 +221,13 @@ export const resume: Resume = {
             { label: "PoC → 제품 기능", value: 4, unit: "주" },
             { label: "인증 캐시 히트", value: 20, unit: "ms", note: "중복 스캔 제거" },
             { label: "업로드 대역폭", prefix: "-", value: 33, unit: "%", note: "구조 개선안" },
-            { label: "스트리밍 스캔 상한", value: 512, unit: "MB", note: "메모리 전체 적재 없이" },
+            {
+              label: "스트리밍 스캔 상한",
+              value: 512,
+              unit: "MB",
+              note: "메모리 전체 적재 없이",
+              headline: true,
+            },
           ],
           stack: [
             "Java 17",
@@ -213,6 +246,18 @@ export const resume: Resume = {
           id: "dlp-mcp-server",
           title:
             "외부 AI 클라이언트에 DLP 데이터를 여는 경로를 OAuth 2.1 인가 서버부터 구현하고, 테넌트 경계를 구조로 고정",
+          shortTitle: "외부 AI가 보안 데이터를 안전하게 조회하는 MCP 서버",
+          brief: "OAuth 2.1 인가 서버부터 구현하고, 테넌트 경계를 구조로 고정했습니다.",
+          flow: [
+            { label: "외부 AI", note: "Claude 등" },
+            { label: "공개 창구", note: "로그인과 권한 확인", key: true },
+            { label: "내부 API", note: "외부에 비공개" },
+          ],
+          highlights: [
+            "다른 테넌트에 **접근할 수 없음을 테스트로 고정**",
+            "**자동화 테스트 165개**와 보안 리뷰 수행",
+            "기존 **정적 토큰 인증 경로 제거**",
+          ],
           contribution: "Architecture · OAuth/OIDC · MCP Server · Security Design",
           featured: true,
           period: { start: "2026-08", end: "2026-09" },
@@ -231,7 +276,7 @@ export const resume: Resume = {
             "기존 정적 토큰 기반 인증 경로를 제거해 장기 자격증명 사용 범위를 줄였다.",
           ],
           metrics: [
-            { label: "자동화 테스트", value: 165, unit: "개" },
+            { label: "MCP 서버 자동화 테스트", value: 165, unit: "개", headline: true },
             { label: "설계 → 구현 완료", value: 6, unit: "일", note: "2026.08.28 → 09.02" },
           ],
           stack: [
@@ -248,6 +293,8 @@ export const resume: Resume = {
         {
           id: "approval-workflow",
           title: "승인 병목과 테넌트 간 데이터 조회 경로를 함께 제거한 승인 워크플로 재설계",
+          shortTitle: "승인 병목을 없앤 승인 워크플로 재설계",
+          brief: "담당자 한 명이 없어도 승인이 멈추지 않게 했습니다.",
           contribution: "설계 · 구현 담당 — 팀 코드베이스, Backend · Frontend",
           period: { start: "2026-08", end: "2026-08" },
           situation:
@@ -268,6 +315,8 @@ export const resume: Resume = {
         {
           id: "mssp-report-server",
           title: "고객사별로 반복하던 월간 보안 리포트 생성을 FastAPI 서비스로 자동화",
+          shortTitle: "월간 보안 리포트 생성 자동화",
+          brief: "고객사별로 매달 손으로 만들던 리포트를 자동으로 발행합니다.",
           contribution: "설계 · 구현 전담",
           period: { start: "2026-02", end: "2026-06" },
           situation:
@@ -305,6 +354,8 @@ export const resume: Resume = {
         {
           id: "gws-security-agent",
           title: "GWS 관리자의 보안 점검을 자연어 인터페이스 하나로 통합",
+          shortTitle: "보안 점검을 자연어로 통합한 AI Agent",
+          brief: "3주 동안 단독으로 구축해 Agent Build Challenge를 완주했습니다.",
           contribution: "단독 구축 — Agent Build Challenge 출품 · 완주",
           situation:
             "Google Workspace 관리자가 사용자 · 메일 · Drive 보안 상태를 확인할 때 각각 다른 Admin SDK API를 직접 조회해야 했다.",
