@@ -1,7 +1,6 @@
 import { resume } from "@/data/resume";
 import { Section } from "@/components/ui/SectionTitle";
-import { ContactLinks } from "@/components/ui/ContactLinks";
-import { formatPeriod, formatYearMonth } from "@/lib/format";
+import { formatPeriod } from "@/lib/format";
 
 export function Contact() {
   const { education, languages } = resume;
@@ -31,27 +30,5 @@ export function Contact() {
         )}
       </dl>
     </Section>
-  );
-}
-
-/** 꼬리말. 다 읽은 사람이 바로 연락할 수 있게 이메일을 크게 둔다. */
-export function BackCover() {
-  const { profile, updatedAt } = resume;
-
-  return (
-    <footer className="mx-auto w-full max-w-6xl px-6 pb-16 pt-24">
-      <div className="border-t-[3px] border-ink pt-8">
-        <h2 className="text-xl font-bold">연락</h2>
-          <ContactLinks
-            email={profile.email}
-            links={profile.links}
-            scope="footer"
-            className="mt-4 text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight tracking-tight"
-          />
-          <p className="mt-14 text-sm text-muted">
-            마지막 수정 {formatYearMonth(updatedAt)}
-          </p>
-      </div>
-    </footer>
   );
 }
