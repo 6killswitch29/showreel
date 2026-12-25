@@ -21,8 +21,7 @@ export const resume: Resume = {
     email: "ky8175@gmail.com",
     links: [
       { kind: "github", label: "GitHub", href: "https://github.com/6killswitch29" },
-      // TODO: 개발일지 블로그 URL이 정해지면 추가. 없으면 이 줄을 지운다.
-      // { kind: "blog", label: "개발일지", href: "https://..." },
+      { kind: "blog", label: "개발일지", href: "https://devlog-hazel-three.vercel.app" },
     ],
   },
 

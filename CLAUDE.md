@@ -153,12 +153,12 @@ transform 계열의 트랜지션만 꺼서 즉시 도달시키고 opacity는 그
 - [x] 폰트: Hahmlet(제목) + IBM Plex Sans KR(본문). 위 "디자인" 참고.
 - [ ] 배포: Vercel(권장, 기본 SSR 유지) vs `output: "export"` 정적 호스팅.
 - [x] OG 이미지 (`src/app/opengraph-image.tsx` + `ImageResponse`).
-- [ ] `metadataBase` — 공개 주소가 정해지면 `layout.tsx`에 넣는다. 그 전에는 빌드 경고가 뜨고
-      미리보기 이미지 주소가 `localhost`로 나간다.
-- [ ] devlog와 상호 링크 — 공개 주소가 정해진 뒤.
+- [x] `metadataBase` — 넣지 않는다. Vercel에서는 Next가 운영 주소(`showreel-ten.vercel.app`)를 알아서 쓴다.
+      로컬 빌드에서만 경고가 뜬다. Vercel 밖에 배포하면 `layout.tsx`에 넣는다.
+- [x] devlog와 상호 링크 (`profile.links`, devlog의 `SOCIAL.portfolio`).
 - [x] 경력 접기 — `Achievement.featured` 3개만 펼친 채로 시작.
 - [x] PDF 이력서 (`/resume` 인쇄 스타일).
-- [ ] `resume.ts`에 남은 `TODO`: 블로그 URL, 리포트 서버 월 발행 건수, `Skill.level`.
+- [ ] `resume.ts`에 남은 `TODO`: 리포트 서버 월 발행 건수, `Skill.level`.
 
 ## 하지 말 것
 
