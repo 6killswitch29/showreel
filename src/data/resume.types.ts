@@ -53,14 +53,13 @@ export interface Media {
 }
 
 /**
- * 숫자로 강조할 성과. Counter 애니메이션(0 → value)의 입력이다.
+ * 숫자로 강조할 성과.
  *
  * @example
  * { label: "배포 리드타임", prefix: "-", value: 75, unit: "%", note: "40분 → 10분" }
  */
 export interface Metric {
   label: string;
-  /** Counter의 목표값. */
   value: number;
   /** value 뒤에 붙는 단위. 예: `"%"`, `"배"`, `"ms"`, `"만 명"` */
   unit?: string;
@@ -68,6 +67,17 @@ export interface Metric {
   prefix?: string;
   /** 수치의 근거나 맥락 한 줄. 예: `"40분 → 10분"` */
   note?: string;
+  /** 첫 화면의 핵심 숫자로도 보여준다. 네 개까지. */
+  headline?: boolean;
+}
+
+/** 구조도의 상자 하나. 데이터가 흐르는 순서대로 세 개 안팎으로 둔다. */
+export interface FlowStep {
+  label: string;
+  /** 상자 안 둘째 줄. */
+  note: string;
+  /** 내가 만든 핵심 칸. 파랑으로 칠한다. */
+  key?: boolean;
 }
 
 /**
@@ -90,9 +100,17 @@ export interface Achievement {
   id: string;
   /** 결과가 드러나는 한 줄 헤드라인. 이것만 읽어도 뭘 했는지 알게 쓴다. */
   title: string;
+  /** 메인 화면용 짧은 제목. `title`은 인쇄용 이력서에 나온다. */
+  shortTitle: string;
+  /** 메인 화면용 한두 문장 설명. */
+  brief: string;
+  /** 메인 화면의 구조도. 대표작에만. */
+  flow?: FlowStep[];
+  /** 메인 화면용 결과 세 줄. `**강조**`한 부분이 파랑이 된다. `results`와 어긋나지 않게 쓴다. */
+  highlights?: string[];
   /** 기여도. 예: `"단독"`, `"설계 · 구현 담당"`. 팀 작업일 때는 꼭 채운다. */
   contribution?: string;
-  /** 대표작. 목록이 길 때 기본으로 펼쳐 보여줄 것만 표시한다. */
+  /** 대표작. 메인 화면에서 구조도와 결과까지 크게 보여줄 것만 표시한다. */
   featured?: boolean;
   /** 이 성과의 기간. 재직 기간 안의 구간. */
   period?: Period;
@@ -177,7 +195,9 @@ export interface Principle {
 }
 
 export interface About {
-  /** 소개 문단. 한 항목이 한 문단. 이력서의 Profile에 해당한다. */
+  /** 첫 화면의 짧은 소개. */
+  intro: string;
+  /** 인쇄용 이력서의 소개 문단. 한 항목이 한 문단. */
   lead: string[];
   sections: AboutSection[];
   principles?: Principle[];
@@ -237,7 +257,7 @@ export interface Profile {
   specialty?: string;
   /**
    * 한 문장 요약. **화면에는 쓰지 않는다** — 검색 결과와 링크 미리보기에
-   * 들어가는 `<meta description>` / OG 설명이다. 화면용 소개는 `About.lead`.
+   * 들어가는 `<meta description>` / OG 설명이다. 화면용 소개는 `About.intro`.
    */
   summary: string;
   /** 도시 단위까지만. 상세 주소는 넣지 않는다. */

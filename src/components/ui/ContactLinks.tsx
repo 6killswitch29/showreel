@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Link } from "@/data/resume.types";
 
-/** 색은 부모에게서 받는다. 코발트 표지 위에서는 흰색, 종이 위에서는 먹색이 된다. */
 export const linkClass =
   "underline decoration-current/40 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-current";
 
@@ -38,7 +37,7 @@ function ExternalLink({ link, scope }: { link: Link; scope: string }) {
       <span
         id={hintId}
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-full z-20 mt-2 whitespace-nowrap rounded-sm bg-paper px-3 py-1.5 font-sans text-sm font-normal text-muted opacity-0 transition-opacity max-sm:hidden group-focus-within:opacity-100 group-hover:opacity-100"
+        className="pointer-events-none absolute left-0 top-full z-20 mt-2 whitespace-nowrap rounded-sm border border-rule bg-paper px-3 py-1.5 text-sm font-normal tracking-normal text-muted opacity-0 transition-opacity max-sm:hidden group-focus-within:opacity-100 group-hover:opacity-100"
       >
         {displayPath(link.href)}
       </span>
@@ -47,9 +46,9 @@ function ExternalLink({ link, scope }: { link: Link; scope: string }) {
 }
 
 /**
- * 이메일 + 외부 링크 한 줄. 표지와 꼬리말에서 같이 쓴다.
+ * 이메일 + 외부 링크 한 줄. 첫 화면과 꼬리말에서 같이 쓴다.
  * 사이트 안쪽 링크를 덧붙이려면 `children`으로 넘긴다.
- * 글자 크기 · 서체는 `className`으로 정한다 — 표지에서는 작게, 꼬리말에서는 크게.
+ * 글자 크기는 `className`으로 정한다 — 첫 화면에서는 작게, 꼬리말에서는 크게.
  */
 export function ContactLinks({
   email,

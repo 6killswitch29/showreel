@@ -1,125 +1,174 @@
+import { Fragment } from "react";
 import { resume } from "@/data/resume";
-import type { Achievement } from "@/data/resume.types";
-import { Counter } from "@/components/motion";
-import { Section } from "@/components/ui/SectionTitle";
-import { formatDuration, formatPeriod } from "@/lib/format";
+import type { Achievement, FlowStep } from "@/data/resume.types";
+import { formatDuration, formatMetric, formatPeriod } from "@/lib/format";
 
-function Metrics({ items }: { items: NonNullable<Achievement["metrics"]> }) {
-  return (
-    <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
-      {items.map((m) => (
-        <div key={m.label} className="flex flex-col">
-          <dt className="order-2 mt-1 text-sm text-muted">
-            {m.label}
-            {m.note && <span className="block">{m.note}</span>}
-          </dt>
-          <dd className="order-1 text-4xl font-semibold tracking-tight">
-            <Counter value={m.value} prefix={m.prefix} />
-            {m.unit && <span className="ml-0.5 text-lg">{m.unit}</span>}
-          </dd>
-        </div>
-      ))}
-    </dl>
+/** `**강조**`만 파랑으로 바꾼다. 마크다운의 나머지는 다루지 않는다. */
+function Emphasized({ text }: { text: string }) {
+  return text.split("**").map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-bold text-accent">
+        {part}
+      </strong>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
   );
 }
 
-function Bullets({ items, className }: { items: string[]; className: string }) {
+/** 구조도. 데이터가 흐르는 순서대로 상자를 잇는다. 좁은 화면에서는 세로로 선다. */
+function Flow({ steps }: { steps: FlowStep[] }) {
   return (
-    <ul className={`list-disc space-y-2 pl-5 marker:text-muted ${className}`}>
-      {items.map((text, i) => (
-        <li key={i}>{text}</li>
+    <ol
+      aria-label="구조"
+      className="mt-5 flex flex-col gap-5 text-[0.9375rem] leading-snug md:flex-row md:gap-7"
+    >
+      {steps.map((step) => (
+        <li
+          key={step.label}
+          className={`relative rounded-md px-3.5 py-3.5 font-semibold not-first:before:absolute not-first:before:bg-muted not-first:before:content-[''] max-md:not-first:before:-top-5 max-md:not-first:before:left-6 max-md:not-first:before:h-5 max-md:not-first:before:w-0.5 md:flex-1 md:not-first:before:right-full md:not-first:before:top-1/2 md:not-first:before:h-0.5 md:not-first:before:w-7 ${
+            step.key ? "bg-accent text-paper" : "bg-soft"
+          }`}
+        >
+          {step.label}
+          <span className={`block text-sm font-normal ${step.key ? "" : "text-muted"}`}>
+            {step.note}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="list-disc space-y-2 pl-5 marker:text-muted">
+      {items.map((text) => (
+        <li key={text}>{text}</li>
       ))}
     </ul>
   );
 }
 
 /**
- * 성과 한 건. 섹션 격자를 이어받아(subgrid) 왼쪽 칸에 기간 · 기여도를 둔다.
- *
- * 제목과 수치는 늘 보이고, 상황 · 행동 · 결과만 `<details>`로 접는다.
- * 대표작(`featured`)은 펼친 채로 시작하고 제목도 한 단계 크다.
- *
- * `<details>`를 쓰는 이유: 자바스크립트 없이 동작하고, 키보드로 열고 닫히며,
+ * 자세한 내용. `<details>`를 쓰는 이유: 자바스크립트 없이 동작하고, 키보드로 열고 닫히며,
  * 접힌 내용도 DOM에 있어서 브라우저 검색(Ctrl+F)과 크롤러가 찾는다.
- * 제목을 `<summary>` 밖에 두는 이유: summary는 버튼이라 안에 든 제목이
- * 스크린리더의 제목 목록에서 빠진다.
  */
-function AchievementRow({ item }: { item: Achievement }) {
+function Details({ item }: { item: Achievement }) {
   return (
-    <article className="border-t border-rule pt-12 md:col-span-2 md:grid md:grid-cols-subgrid">
-      <p className="text-sm leading-relaxed text-muted">
-        {item.period && (
-          <span className="block text-ink">{formatPeriod(item.period)}</span>
+    <details>
+      <summary className="w-fit cursor-pointer py-2 font-semibold">
+        자세히 보기<span className="sr-only">: {item.shortTitle}</span>
+      </summary>
+      <dl className="mt-4 grid max-w-[48rem] items-baseline gap-x-8 gap-y-3 text-body text-muted sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-y-6 [&>dt]:text-sm [&>dt]:font-semibold [&>dt]:text-ink">
+        {item.contribution && (
+          <>
+            <dt>역할</dt>
+            <dd>{item.contribution}</dd>
+          </>
         )}
-        {item.contribution}
-      </p>
-
-      <div className="mt-4 md:mt-0">
-        <h4
-          className={`font-display font-semibold leading-snug text-balance ${
-            item.featured ? "text-2xl sm:text-[1.75rem]" : "text-xl"
-          }`}
-        >
-          {item.title}
-        </h4>
-
-        {item.metrics && <Metrics items={item.metrics} />}
-
-        <details open={item.featured} className="group mt-8">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">상황, 행동, 결과 보기</span>
-            <span className="hidden group-open:inline">접기</span>
-            <span aria-hidden className="transition-transform group-open:rotate-45">
-              +
-            </span>
-          </summary>
-
-          <dl className="mt-8 grid max-w-[44rem] items-baseline gap-x-8 gap-y-6 sm:grid-cols-[4rem_minmax(0,1fr)]">
-            <dt className="text-sm font-semibold">상황</dt>
-            <dd className="text-body text-muted">{item.situation}</dd>
-
-            <dt className="text-sm font-semibold">행동</dt>
+        <dt>상황</dt>
+        <dd>{item.situation}</dd>
+        <dt>행동</dt>
+        <dd>
+          <Bullets items={item.actions} />
+        </dd>
+        <dt>결과</dt>
+        <dd className="text-ink">
+          <Bullets items={item.results} />
+        </dd>
+        {item.metrics && (
+          <>
+            <dt>수치</dt>
             <dd>
-              <Bullets items={item.actions} className="text-body text-muted" />
+              <Bullets items={item.metrics.map(formatMetric)} />
             </dd>
+          </>
+        )}
+        {item.stack && (
+          <>
+            <dt>기술</dt>
+            <dd>{item.stack.join(", ")}</dd>
+          </>
+        )}
+      </dl>
+    </details>
+  );
+}
 
-            <dt className="text-sm font-semibold">결과</dt>
-            <dd>
-              <Bullets items={item.results} className="text-body" />
-            </dd>
-
-            {item.stack && (
-              <>
-                <dt className="text-sm font-semibold">기술</dt>
-                <dd className="text-sm leading-relaxed text-muted">
-                  {item.stack.join(", ")}
-                </dd>
-              </>
-            )}
-          </dl>
-        </details>
+/** 대표작(`featured`). 설명과 구조도는 왼쪽, 결과는 오른쪽. */
+function FeaturedRow({ item }: { item: Achievement }) {
+  return (
+    <article className="grid gap-x-16 gap-y-7 border-t border-rule py-11 lg:grid-cols-[minmax(0,1fr)_25rem]">
+      <div>
+        <h3 className="text-[clamp(1.3rem,2.2vw,1.6rem)] font-bold leading-snug text-pretty">
+          {item.shortTitle}
+        </h3>
+        {item.period && (
+          <p className="mt-2 text-[0.9375rem] text-muted">{formatPeriod(item.period)}</p>
+        )}
+        <p className="mt-2 text-body text-muted text-pretty">{item.brief}</p>
+        {item.flow && <Flow steps={item.flow} />}
+      </div>
+      {item.highlights && (
+        <ul className="divide-y divide-rule text-body leading-relaxed">
+          {item.highlights.map((text) => (
+            <li key={text} className="py-3">
+              <Emphasized text={text} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="lg:col-span-2">
+        <Details item={item} />
       </div>
     </article>
   );
 }
 
+function CompactRow({ item }: { item: Achievement }) {
+  return (
+    <article className="border-t border-rule py-6">
+      <h3 className="text-lg font-bold">{item.shortTitle}</h3>
+      <p className="mt-1 text-body text-muted">
+        {item.period && `${formatPeriod(item.period)}, `}
+        {item.brief}
+      </p>
+      <div className="mt-1">
+        <Details item={item} />
+      </div>
+    </article>
+  );
+}
+
+/** 회사 이름이 곧 제목이라 `Section`을 쓰지 않는다. */
 export function Career() {
   return (
-    <Section id="career">
-      {resume.experiences.map((exp) => [
-        <header key={exp.id} className="pb-6 md:col-start-2">
-          <h3 className="font-display text-4xl font-bold">{exp.company}</h3>
-          <p className="mt-4 text-body">
-            {exp.role}, {formatPeriod(exp.period)}
-            <span className="text-muted"> ({formatDuration(exp.period)})</span>
-          </p>
-          {exp.companyNote && <p className="text-body text-muted">{exp.companyNote}</p>}
-          {exp.summary && (
-            <p className="mt-6 max-w-[40rem] text-body text-muted">{exp.summary}</p>
+    <section
+      id="career"
+      aria-label="경력"
+      className="mx-auto w-full max-w-6xl space-y-20 px-6 pt-20 sm:pt-28"
+    >
+      {resume.experiences.map((exp) => (
+        <div key={exp.id}>
+          <header className="mb-9">
+            <h2 className="text-[clamp(1.6rem,3vw,2.1rem)] font-extrabold leading-snug">
+              {exp.company}
+            </h2>
+            <p className="mt-1.5 text-body text-muted">
+              {exp.role}, {formatPeriod(exp.period)} ({formatDuration(exp.period)})
+              {exp.companyNote && <span className="block">{exp.companyNote}</span>}
+            </p>
+          </header>
+          {exp.achievements.map((item) =>
+            item.featured ? (
+              <FeaturedRow key={item.id} item={item} />
+            ) : (
+              <CompactRow key={item.id} item={item} />
+            ),
           )}
-        </header>,
-        ...exp.achievements.map((a) => <AchievementRow key={a.id} item={a} />),
-      ])}
-    </Section>
+        </div>
+      ))}
+    </section>
   );
 }

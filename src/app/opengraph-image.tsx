@@ -10,13 +10,14 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /**
- * 링크 미리보기 이미지. 표지(Hero)를 그대로 줄인 모양이고 빌드할 때 한 번 만들어진다.
- *
- * 글꼴 파일을 따로 두는 이유: ImageResponse는 woff2를 못 읽어서 `next/font`가 받은 파일을
- * 쓸 수 없다. 용량 때문에 제목 서체 한 벌만 둔다(라이선스: assets/Hahmlet-OFL.txt).
+ * 링크 미리보기 이미지. 메인 첫 화면을 줄인 모양이고 빌드할 때 한 번 만들어진다.
+ * ImageResponse는 woff2와 CSS 변수를 못 읽는다. 그래서 글꼴은 패키지의 otf를 직접 읽고,
+ * 색은 globals.css의 `--ink` · `--muted` · `--accent`와 같은 값으로 유지한다.
  */
 export default async function Image() {
-  const hahmlet = await readFile(join(process.cwd(), "assets/Hahmlet-Bold.ttf"));
+  const pretendard = await readFile(
+    join(process.cwd(), "node_modules/pretendard/dist/public/static/Pretendard-ExtraBold.otf"),
+  );
 
   return new ImageResponse(
     (
@@ -26,20 +27,22 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "flex-end",
-          padding: "72px 80px",
-          // CSS 변수를 못 읽는다. globals.css의 `--cover`와 같은 값으로 유지한다.
-          background: "#2536c8",
-          color: "#fff",
-          fontFamily: "Hahmlet",
+          justifyContent: "center",
+          padding: "0 80px",
+          background: "#fff",
+          color: "#17181c",
+          fontFamily: "Pretendard",
         }}
       >
-        <div style={{ fontSize: 220, lineHeight: 1, letterSpacing: "-0.03em" }}>
+        <div style={{ fontSize: 200, lineHeight: 1, letterSpacing: "-0.06em" }}>
           {profile.name}
         </div>
-        <div style={{ marginTop: 48, fontSize: 52 }}>{profile.headline}</div>
+        <div style={{ marginTop: 36, fontSize: 52, letterSpacing: "-0.02em" }}>
+          {profile.headline}
+        </div>
+        <div style={{ marginTop: 44, height: 6, background: "#17181c" }} />
         {profile.specialty && (
-          <div style={{ marginTop: 12, fontSize: 30, color: "rgba(255,255,255,0.75)" }}>
+          <div style={{ marginTop: 32, fontSize: 32, color: "#1a56c4" }}>
             {profile.specialty}
           </div>
         )}
@@ -47,7 +50,7 @@ export default async function Image() {
     ),
     {
       ...size,
-      fonts: [{ name: "Hahmlet", data: hahmlet, weight: 700, style: "normal" }],
+      fonts: [{ name: "Pretendard", data: pretendard, weight: 800, style: "normal" }],
     },
   );
 }
