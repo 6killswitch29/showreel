@@ -12,9 +12,9 @@ export default function Home() {
       <Nav name={resume.profile.name} />
       <main className="flex-1">
         <Hero />
-        <About />
         <Career />
         <Skills />
+        <About />
         <Contact />
       </main>
       <BackCover />

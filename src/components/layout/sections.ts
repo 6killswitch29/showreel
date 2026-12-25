@@ -6,9 +6,9 @@
  * 번호가 정보를 주지 않는다.
  */
 export const SECTIONS = [
-  { id: "about", label: "소개" },
   { id: "career", label: "경력" },
   { id: "skills", label: "기술" },
+  { id: "about", label: "일하는 방식" },
   { id: "contact", label: "그 밖에" },
 ] as const;
 

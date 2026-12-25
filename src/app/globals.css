@@ -1,28 +1,28 @@
 @import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 /*
- * 팔레트. 표지(Hero · 꼬리말)만 강한 색을 쓰고 안쪽 페이지는 종이와 먹 두 톤으로 조용히 둔다.
- * 코발트는 보안의 blue team 쪽 색이다. 표지 바탕, 그리고 근거 · 링크 · 포커스처럼
+ * 팔레트. 흰 종이에 먹, 그리고 파랑 하나. 파랑은 숫자 · 결과 · 구조도의 핵심 칸 · 포커스처럼
  * 짚어야 할 곳에만 쓴다. 장식으로 뿌리지 않는다.
  */
 :root {
-  --paper: #f5f6f9;
-  --ink: #121521;
-  --muted: #5a6173;
-  --rule: #d9dde6;
-  --accent: #2536c8;
-  --cover: #2536c8;
+  --paper: #ffffff;
+  --ink: #17181c;
+  --muted: #5b5f69;
+  --rule: #dcdee3;
+  --soft: #f1f4f9;
+  --accent: #1a56c4;
 }
 
 /* 화면에만. 어두운 모드에서 인쇄해도 종이에는 밝은 색으로 나온다. */
 @media screen and (prefers-color-scheme: dark) {
   :root {
-    --paper: #0e1221;
-    --ink: #e4e7f0;
-    --muted: #9ba2b5;
-    --rule: #262c42;
-    --accent: #93a0ff;
-    --cover: #1f2eb0;
+    --paper: #15181f;
+    --ink: #eceef2;
+    --muted: #a9b0bd;
+    --rule: #333a46;
+    --soft: #222732;
+    --accent: #8db2ff;
   }
 }
 
@@ -31,31 +31,15 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
+  --color-soft: var(--soft);
   --color-accent: var(--accent);
-  --color-cover: var(--cover);
 
-  /* 본문 · UI */
-  --font-sans: var(--font-plex), "Apple SD Gothic Neo", "Malgun Gothic",
+  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic",
     system-ui, sans-serif;
-  /* 이름 · 제목 */
-  --font-display: var(--font-hahmlet), "AppleMyungjo", "Batang", serif;
 
   /* 한글 본문. 라틴 기준 기본 행간(1.5)은 한글에 좁다. */
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.8;
-}
-
-/*
- * 왼쪽 칸에는 기간 · 역할 · 라벨 같은 메타를, 오른쪽 칸에는 본문을 둔다.
- * 표지 · 섹션 · 꼬리말이 같은 격자를 써서 페이지 전체가 한 줄기로 읽힌다.
- * 좁은 화면에서는 한 칸으로 쌓인다.
- */
-@utility rail-grid {
-  display: grid;
-  @media (width >= 48rem) {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 3rem;
-  }
+  --text-body--line-height: 1.75;
 }
 
 body {
@@ -64,14 +48,15 @@ body {
   word-break: keep-all;
 }
 
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-/* 코발트 표지 위에서는 코발트 포커스 링이 안 보인다. */
-.bg-cover :focus-visible {
-  outline-color: #fff;
 }
 
 /* 고정 네비게이션(h-14 = 3.5rem)이 섹션 머리를 가리지 않게. lenis.tsx의 NAV_OFFSET과 같은 값. */

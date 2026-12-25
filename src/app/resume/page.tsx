@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { displayPath } from "@/components/ui/ContactLinks";
 import { resume } from "@/data/resume";
-import type { Achievement, Metric } from "@/data/resume.types";
-import { formatDuration, formatPeriod, formatYearMonth } from "@/lib/format";
+import type { Achievement } from "@/data/resume.types";
+import { formatDuration, formatMetric, formatPeriod, formatYearMonth } from "@/lib/format";
 import { PrintButton } from "./PrintButton";
 import "./print.css";
 
@@ -13,14 +13,10 @@ const { profile, about, experiences, skills, education, languages, updatedAt } =
 /** 브라우저가 PDF 파일 이름으로 쓰는 값이라 짧게 둔다. */
 export const metadata: Metadata = { title: `${profile.name} 이력서` };
 
-function formatMetric({ label, prefix = "", value, unit = "", note }: Metric) {
-  return `${label} ${prefix}${value}${unit}${note ? ` (${note})` : ""}`;
-}
-
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
-      <h2 className="mb-5 border-b border-ink pb-1.5 font-display text-lg font-bold">
+      <h2 className="mb-5 border-b border-ink pb-1.5 text-lg font-bold">
         {title}
       </h2>
       {children}
@@ -52,7 +48,7 @@ function AchievementItem({ item }: { item: Achievement }) {
 
   return (
     <article className="mt-7">
-      <h4 className="font-display text-base font-semibold leading-snug">{item.title}</h4>
+      <h4 className="text-base font-semibold leading-snug">{item.title}</h4>
       <p className="mt-1 break-after-avoid text-muted">{meta.filter(Boolean).join(", ")}</p>
       <dl className="mt-2 grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5">
         <Row label="상황">
@@ -94,7 +90,7 @@ export default function ResumePage() {
       </div>
 
       <header>
-        <h1 className="font-display text-5xl font-bold tracking-tight">{profile.name}</h1>
+        <h1 className="text-5xl font-bold tracking-tight">{profile.name}</h1>
         <p className="mt-4 text-base font-semibold">{profile.headline}</p>
         <p lang="en" className="text-muted">
           {[profile.nameEn, profile.specialty].filter(Boolean).join(", ")}
@@ -121,7 +117,7 @@ export default function ResumePage() {
         <div className="space-y-10">
           {experiences.map((exp) => (
             <div key={exp.id}>
-              <h3 className="font-display text-xl font-bold">{exp.company}</h3>
+              <h3 className="text-xl font-bold">{exp.company}</h3>
               <p className="mt-1 font-semibold">
                 {exp.role}, {formatPeriod(exp.period)} ({formatDuration(exp.period)})
               </p>

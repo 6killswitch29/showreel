@@ -57,10 +57,10 @@ export function Nav({ name }: { name: string }) {
       <ScrollProgress className="h-0.5 origin-left bg-accent" />
       <nav className="border-b border-rule bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <a href="#top" className="font-display text-lg font-bold">
+          <a href="#top" className="whitespace-nowrap text-lg font-bold">
             {name}
           </a>
-          <ul className="flex items-center gap-6 text-sm">
+          <ul className="flex items-center gap-4 whitespace-nowrap text-sm sm:gap-6">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a

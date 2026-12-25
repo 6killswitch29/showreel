@@ -8,7 +8,7 @@ export function Contact() {
 
   return (
     <Section id="contact">
-      <dl className="grid items-baseline gap-x-8 gap-y-8 sm:grid-cols-[4rem_minmax(0,1fr)] md:col-start-2">
+      <dl className="grid items-baseline gap-x-8 gap-y-8 sm:grid-cols-[4rem_minmax(0,1fr)]">
         <dt className="text-sm font-semibold">학력</dt>
         <dd className="space-y-4">
           {education.map((e) => (
@@ -34,28 +34,23 @@ export function Contact() {
   );
 }
 
-/**
- * 뒤표지. 앞표지(Hero)와 같은 코발트로 문서를 닫고,
- * 다 읽은 사람이 바로 연락할 수 있게 이메일을 크게 둔다.
- */
+/** 꼬리말. 다 읽은 사람이 바로 연락할 수 있게 이메일을 크게 둔다. */
 export function BackCover() {
   const { profile, updatedAt } = resume;
 
   return (
-    <footer className="bg-cover text-white">
-      <div className="rail-grid mx-auto w-full max-w-6xl gap-y-6 px-6 py-24 md:items-baseline">
-        <h2 className="font-display text-xl font-bold">연락</h2>
-        <div>
+    <footer className="mx-auto w-full max-w-6xl px-6 pb-16 pt-24">
+      <div className="border-t-[3px] border-ink pt-8">
+        <h2 className="text-xl font-bold">연락</h2>
           <ContactLinks
             email={profile.email}
             links={profile.links}
             scope="footer"
-            className="font-display text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-tight"
+            className="mt-4 text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight tracking-tight"
           />
-          <p className="mt-20 text-sm text-white/75">
+          <p className="mt-14 text-sm text-muted">
             마지막 수정 {formatYearMonth(updatedAt)}
           </p>
-        </div>
       </div>
     </footer>
   );
